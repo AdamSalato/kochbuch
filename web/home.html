@@ -1,0 +1,38 @@
+<section class="hero">
+  <div>
+    <h1><span id="heading">Meine Rezepte</span><em>.</em></h1>
+    <label class="search">
+      <svg aria-hidden="true"><use href="#i-search"/></svg>
+      <input type="search" aria-label="Rezepte oder Zutaten suchen" placeholder="Rezepte oder Zutaten suchen …" autocomplete="off">
+      <kbd>/</kbd>
+    </label>
+  </div>
+  <img src="garten.webp" alt="">
+</section>
+<div class="filters" role="group" aria-label="Kategorien">
+  <button data-category="" aria-pressed="true"><svg aria-hidden="true"><use href="#i-grid"/></svg>Alle</button>
+  $filters
+</div>
+<div class="tools">
+  <strong role="status" id="count"></strong>
+  <div class="actions">
+    <label class="sort">
+      <svg aria-hidden="true"><use href="#i-sort"/></svg>
+      <select aria-label="Sortierung">
+        <option value="new">Neueste zuerst</option>
+        <option value="az">Name A–Z</option>
+        <option value="time">Kürzeste Zeit</option>
+      </select>
+      <svg aria-hidden="true"><use href="#i-down"/></svg>
+    </label>
+    <div class="views" role="group" aria-label="Ansicht">
+      <button aria-pressed="true" aria-label="Kachelansicht"><svg aria-hidden="true"><use href="#i-grid"/></svg></button>
+      <button aria-pressed="false" aria-label="Listenansicht"><svg aria-hidden="true"><use href="#i-list"/></svg></button>
+    </div>
+  </div>
+</div>
+<div id="collection">$cards</div>
+<section id="empty" hidden>
+  <h2>Keine Rezepte gefunden</h2>
+  <p></p><button>Filter zurücksetzen</button>
+</section>

@@ -1,0 +1,196 @@
+"""Markdown einmal beim Build rendern. Die veröffentlichte Seite braucht nur einen Dateiserver."""
+from dataclasses import dataclass
+from html import escape, unescape
+from pathlib import Path
+import re
+import shutil
+from string import Template
+import subprocess
+from urllib.parse import quote
+
+from markdown_it import MarkdownIt
+import yaml
+
+from kochbuch import slugify
+
+MD = MarkdownIt("commonmark", {"html": False}).enable(["table", "strikethrough"])
+CATEGORIES = {"Fleisch und BBQ": "grill", "Pasta": "pasta", "Salate": "leaf",
+              "Linsen": "bean", "Pizza": "pizza", "Backen": "bread", "Suppen": "soup"}
+
+
+@dataclass
+class Recipe:
+    slug: str
+    title: str
+    category: str
+    minutes: int | None
+    servings: int | None
+    difficulty: str
+    extras: list[str]
+    image: str
+    body: str
+    added: int
+
+
+def dates(root):
+    """Erstellungsreihenfolge aus Git, neue lokale Dateien zuerst."""
+    try:
+        log = subprocess.check_output(
+            ["git", "log", "--diff-filter=A", "--format=%ct", "--name-only", "-z", "--", "recipes/"],
+            cwd=root, text=True, stderr=subprocess.DEVNULL)
+    except (OSError, subprocess.CalledProcessError):
+        return {}
+    result = {}
+    stamp = 0
+    for part in log.split("\0"):
+        part = part.strip()
+        if part.isdecimal():
+            stamp = int(part)
+        elif part:
+            result.setdefault(part, stamp)
+    return result
+
+
+def read_recipe(path, added):
+    source = path.read_text(encoding="utf-8-sig")
+    parts = re.split(r"^---[ \t]*$", source, maxsplit=2, flags=re.MULTILINE)
+    if len(parts) != 3 or parts[0].strip():
+        raise ValueError("YAML-Kopf zwischen zwei Zeilen mit --- fehlt.")
+    meta = yaml.safe_load(parts[1])
+    if not isinstance(meta, dict):
+        raise ValueError("Ungültiger YAML-Kopf.")
+
+    def field(key):
+        value = meta.get(key)
+        if value is None:
+            return ""
+        if not isinstance(value, str):
+            raise ValueError(f"{key} muss Text sein.")
+        return value.strip()
+
+    def number(key):
+        if meta.get(key) in (None, ""):
+            return None
+        value = str(meta[key])
+        if not value.isdecimal() or int(value) < 1:
+            raise ValueError(f"{key} muss eine positive ganze Zahl sein.")
+        return int(value)
+
+    title, category = field("title"), field("category")
+    if not title or not category or not parts[2].strip():
+        raise ValueError("Titel, Kategorie und Rezepttext sind erforderlich.")
+    tags = meta.get("tags") or []
+    if not isinstance(tags, list) or not all(isinstance(t, str) for t in tags):
+        raise ValueError("tags muss eine Liste von Texten sein.")
+    extras = list(dict.fromkeys(t for t in [field("cuisine"), field("cost"), *tags] if t))
+    image = field("image")
+    if image and (Path(image).name != image or Path(image).suffix.lower() not in
+                  {".jpg", ".jpeg", ".png", ".webp", ".avif"}):
+        raise ValueError("image erwartet einen Bilddateinamen ohne Pfad.")
+    return Recipe(slugify(path.stem), title, category, number("time"), number("servings"),
+                  field("difficulty"), extras, image, MD.render(parts[2]), added)
+
+
+def icon(name):
+    return f'<svg aria-hidden="true"><use href="#i-{name}"/></svg>'
+
+
+def metadata(r):
+    items = []
+    if r.minutes:
+        items.append(("clock", f"{r.minutes} Min."))
+    if r.difficulty:
+        items.append(("level", escape(r.difficulty.capitalize())))
+    if r.servings:
+        items.append(("people", f'{r.servings} {"Portion" if r.servings == 1 else "Portionen"}'))
+    return "".join(f"<span>{icon(key)}{value}</span>" for key, value in items)
+
+
+def picture(r, prefix="", lazy=False):
+    if not r.image:
+        return f'<div class="fallback"><img src="{prefix}garten.webp" alt=""></div>'
+    loading = ' loading="lazy"' if lazy else ""
+    return f'<img src="{prefix}images/{quote(r.image)}" alt=""{loading}>'
+
+
+def heart(r):
+    return (f'<button class="heart" data-id="{r.slug}" aria-pressed="false" '
+            f'aria-label="Favorit für {escape(r.title)} umschalten">{icon("heart")}</button>')
+
+
+def card(r, index):
+    text = unescape(re.sub(r"<[^>]*>", " ", r.body))
+    search = " ".join([r.title, r.category, r.difficulty, *r.extras, *text.split()])
+    return f"""<article class="card" data-category="{escape(r.category)}"
+        data-time="{r.minutes or ''}" data-search="{escape(search)}">
+      <a href="r/{r.slug}.html">
+        <div class="photo">{picture(r, lazy=index >= 3)}</div>
+        <div class="caption">
+          <div class="eyebrow">{escape(r.category)}</div>
+          <h2>{escape(r.title)}</h2>
+          <div class="meta">{metadata(r)}</div>
+        </div>
+      </a>
+      {heart(r)}
+    </article>"""
+
+
+def filters(recipes):
+    names = {r.category for r in recipes}
+    names = sorted(names, key=lambda n: (list(CATEGORIES).index(n) if n in CATEGORIES else 99, n.casefold()))
+    return "".join(
+        f'<button data-category="{escape(name)}" aria-pressed="false">'
+        f'{icon(CATEGORIES.get(name, "tag"))}{escape(name)}</button>' for name in names)
+
+
+def build(root):
+    web = root / "web"
+    out = root / "_site"
+    dates_by_path = dates(root)
+    recipes = []
+    seen = set()
+    for path in sorted((root / "recipes").iterdir()):
+        if path.suffix.lower() != ".md" or path.stem.lower() == "template" or path.name.startswith("."):
+            continue
+        try:
+            if path.is_symlink() or not path.is_file():
+                raise ValueError("Reguläre Datei erwartet.")
+            r = read_recipe(path, dates_by_path.get(path.relative_to(root).as_posix(), float("inf")))
+            if r.slug in seen:
+                raise ValueError(f"Doppelter Dateiname nach Vereinheitlichung: {r.slug}")
+            if r.image:
+                pic = root / "images" / r.image
+                if pic.is_symlink() or not pic.is_file():
+                    raise ValueError(f"Bild images/{r.image} fehlt oder ist ein Link.")
+            seen.add(r.slug)
+            recipes.append(r)
+        except (ValueError, yaml.YAMLError) as error:
+            raise ValueError(f"{path.name}: {error}") from error
+    recipes.sort(key=lambda r: (-r.added, r.title.casefold()))
+
+    def template(name):
+        return Template((web / name).read_text(encoding="utf-8"))
+
+    base, home, detail = (template(f"{name}.html") for name in ("base", "home", "detail"))
+    symbols = (web / "icons.svg").read_text(encoding="utf-8")
+    if out.exists():
+        shutil.rmtree(out)
+    (out / "r").mkdir(parents=True)
+    (out / "images").mkdir()
+    shutil.copytree(web / "fonts", out / "fonts")
+    for name in ["app.js", "style.css", "garten.webp", "logo.svg"]:
+        shutil.copyfile(web / name, out / name)
+
+    def write(path, title, prefix, content):
+        html = base.substitute(title=escape(title), prefix=prefix, content=content, symbols=symbols)
+        (out / path).write_text(html, encoding="utf-8")
+
+    write("index.html", "Kochbuch", "", home.substitute(
+        filters=filters(recipes), cards="\n".join(card(r, i) for i, r in enumerate(recipes))))
+    for r in recipes:
+        if r.image:
+            shutil.copyfile(root / "images" / r.image, out / "images" / r.image)
+        write(f"r/{r.slug}.html", r.title + " · Kochbuch", "../", detail.substitute(
+            name=escape(r.title), category=escape(r.category), photo=picture(r, "../"),
+            heart=heart(r), meta=metadata(r), extras=escape(" · ".join(r.extras)), body=r.body))
+    return len(recipes)

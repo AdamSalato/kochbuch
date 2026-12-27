@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>$title</title>
+  <link rel="icon" href="${prefix}logo.svg">
+  <link rel="stylesheet" href="${prefix}style.css">
+  <script defer src="${prefix}app.js"></script>
+</head>
+<body>
+  $symbols
+  <header>
+    <div class="wrap bar">
+      <a class="brand" href="${prefix}index.html"><img src="${prefix}logo.svg" alt="">Kochbuch</a>
+      <nav aria-label="Sammlung">
+        <a id="recipes" href="${prefix}index.html" aria-current="page"><svg aria-hidden="true"><use href="#i-book"/></svg>Rezepte</a>
+        <a id="favorites" href="${prefix}index.html?favoriten"><svg aria-hidden="true"><use href="#i-heart"/></svg>Favoriten</a>
+      </nav>
+    </div>
+  </header>
+  <main class="wrap">$content</main>
+</body>
+</html>
