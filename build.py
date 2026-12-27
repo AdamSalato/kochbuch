@@ -15,8 +15,12 @@ import yaml
 from kochbuch import slugify
 
 MD = MarkdownIt("commonmark", {"html": False}).enable(["table", "strikethrough"])
-CATEGORIES = {"Fleisch und BBQ": "grill", "Pasta": "pasta", "Salate": "leaf",
-              "Linsen": "bean", "Pizza": "pizza", "Backen": "bread", "Suppen": "soup"}
+CATEGORIES = {
+    "Vorspeisen": "starter", "Salate": "leaf", "Pasta": "pasta", "Pizza": "pizza",
+    "Fleisch und BBQ": "grill", "Linsen": "bean", "Brot": "loaf", "Backen": "bread",
+    "Cocktails und Drinks": "drink", "Saucen und Fonds": "soup", "Grundsaucen": "sauce",
+    "Grundtechniken": "knife", "Suppen": "soup",
+}
 
 
 @dataclass
@@ -30,7 +34,8 @@ class Recipe:
     extras: list[str]
     image: str
     body: str
-    added: int
+    added: int | float
+    schools: list[str]
 
 
 def dates(root):
@@ -84,12 +89,15 @@ def read_recipe(path, added):
     if not isinstance(tags, list) or not all(isinstance(t, str) for t in tags):
         raise ValueError("tags muss eine Liste von Texten sein.")
     extras = list(dict.fromkeys(t for t in [field("cuisine"), field("cost"), *tags] if t))
+    schools = meta.get("schools", [])
+    if not isinstance(schools, list) or not all(c in ("Frankreich", "Italien") for c in schools):
+        raise ValueError("schools erwartet eine Liste aus Frankreich und/oder Italien.")
     image = field("image")
     if image and (Path(image).name != image or Path(image).suffix.lower() not in
                   {".jpg", ".jpeg", ".png", ".webp", ".avif"}):
         raise ValueError("image erwartet einen Bilddateinamen ohne Pfad.")
     return Recipe(slugify(path.stem), title, category, number("time"), number("servings"),
-                  field("difficulty"), extras, image, MD.render(parts[2]), added)
+                  field("difficulty"), extras, image, MD.render(parts[2]), added, schools)
 
 
 def icon(name):
@@ -116,9 +124,9 @@ def picture(r, prefix="", lazy=False):
 
 def card(r, index):
     text = unescape(re.sub(r"<[^>]*>", " ", r.body))
-    search = " ".join([r.title, r.category, r.difficulty, *r.extras, *text.split()])
+    search = " ".join([r.title, r.category, r.difficulty, *r.extras, *r.schools, *text.split()])
     return f"""<article class="card" data-category="{escape(r.category)}"
-        data-time="{r.minutes or ''}" data-search="{escape(search)}">
+        data-schools="{' '.join(r.schools)}" data-time="{r.minutes or ''}" data-search="{escape(search)}">
       <a href="r/{r.slug}.html">
         <div class="photo">{picture(r, lazy=index >= 3)}</div>
         <div class="caption">
@@ -130,17 +138,42 @@ def card(r, index):
     </article>"""
 
 
-def filters(recipes):
+def filters(recipes, tutorials):
     names = {r.category for r in recipes}
+    if tutorials:
+        names.add("Grundtechniken")
     names = sorted(names, key=lambda n: (list(CATEGORIES).index(n) if n in CATEGORIES else 99, n.casefold()))
     return "".join(
         f'<button data-category="{escape(name)}" aria-pressed="false">'
         f'{icon(CATEGORIES.get(name, "tag"))}{escape(name)}</button>' for name in names)
 
 
+def guide(root):
+    """Je Markdown-Datei ein Kapitel, je H2 eine kurze Anleitung."""
+    chapters = []
+    for path in sorted((root / "techniken").glob("*.md")):
+        if path.is_symlink() or path.name.startswith("."):
+            continue
+        source = path.read_text(encoding="utf-8-sig").strip()
+        chapter, *items = re.split(r"^## +", source, flags=re.MULTILINE)
+        if not chapter.startswith("# ") or not items:
+            raise ValueError(f"{path.name}: Kapitel mit # und Anleitungen mit ## beginnen.")
+        rows = []
+        for item in items:
+            title, _, body = item.partition("\n")
+            if not title.strip() or not body.strip():
+                raise ValueError(f"{path.name}: Anleitung ohne Überschrift oder Inhalt.")
+            rows.append(f'<details><summary>{escape(title.strip())}{icon("down")}</summary>'
+                        f'<div>{MD.render(body.strip())}</div></details>')
+        chapters.append(f'<section class="chapter"><h3>{escape(chapter[2:].strip())}</h3>'
+                        f'{"".join(rows)}</section>')
+    return "\n".join(chapters)
+
+
 def build(root):
     web = root / "web"
     out = root / "_site"
+    tutorials = guide(root)
     dates_by_path = dates(root)
     recipes = []
     seen = set()
@@ -184,7 +217,8 @@ def build(root):
         (out / path).write_text(html, encoding="utf-8")
 
     write("index.html", "Kochbuch", "", home.substitute(
-        filters=filters(recipes), cards="\n".join(card(r, i) for i, r in enumerate(recipes))))
+        filters=filters(recipes, tutorials), tutorials=tutorials,
+        cards="\n".join(card(r, i) for i, r in enumerate(recipes))))
     for r in recipes:
         if r.image:
             shutil.copyfile(root / "images" / r.image, out / "images" / r.image)

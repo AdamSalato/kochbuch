@@ -1,13 +1,15 @@
 @font-face{font-family:DM;src:url(fonts/dm-sans.woff2) format("woff2");font-weight:100 1000;font-display:swap}
 @font-face{font-family:Fraunces;src:url(fonts/fraunces.woff2) format("woff2");font-weight:100 900;font-display:swap}
 :root {
-  --ink:#242526;
-  --muted:#595b5e;
-  --line:#c4c4c4;
-  --accent:#d77942;
-  --deep:#934317;
-  --soft:#fbe5d6;
-  --paper:#dcdcdc;
+  color-scheme:dark;
+  --ink:#f3f1ed;
+  --muted:#b7b7ba;
+  --line:#414245;
+  --accent:#f1a36e;
+  --deep:#ffb684;
+  --soft:#483329;
+  --paper:#191a1c;
+  --surface:#252628;
   --serif:Fraunces,Georgia,serif;
 }
 * {box-sizing:border-box}
@@ -30,22 +32,22 @@ main {padding-bottom:80px}
 .detailtools a:hover,.detailtools button:hover {color:var(--deep)}
 h1,h2,h3,p {margin:0}
 h1,h2 {font-family:var(--serif);font-weight:560;letter-spacing:-.043em;line-height:1.1}
-.search {width:min(48%,510px);padding:0 14px 0 17px;height:50px;gap:12px;border:1px solid var(--line);background:#fff;border-radius:13px;box-shadow:0 2px 4px #11182704}
+.search {width:min(48%,510px);padding:0 14px 0 17px;height:50px;gap:12px;border:1px solid var(--line);background:var(--surface);border-radius:13px;box-shadow:0 2px 4px #11182704}
 .search:focus-within {border-color:var(--accent);box-shadow:0 0 0 3px #be4f2618}
 .search input {flex:1;min-width:0;height:100%;outline:none}
 .search svg {width:22px;height:22px;color:var(--muted)}
-.search input::placeholder {color:#737578}
-kbd {border:1px solid var(--line);font:500 14px/24px DM,sans-serif;color:var(--muted);background:#f6f6f6;width:24px;text-align:center;border-radius:6px}
+.search input::placeholder {color:#aaa9ad}
+kbd {border:1px solid var(--line);font:500 14px/24px DM,sans-serif;color:var(--muted);background:#303133;width:24px;text-align:center;border-radius:6px}
 .search:focus-within kbd,.search:has(input:not(:placeholder-shown)) kbd {display:none}
-.filters {gap:10px;flex-wrap:wrap;padding-bottom:26px;border-bottom:1px solid var(--line)}
-.filters button {gap:8px;white-space:nowrap;border:1px solid var(--line);border-radius:30px;font-size:14px;line-height:1.2;font-weight:550;padding:11px 18px;background:#fff;transition:background .16s}
+.filters {gap:10px;flex-wrap:wrap;padding-bottom:23px;border-bottom:1px solid var(--line)}
+.filters button {gap:8px;white-space:nowrap;border:1px solid var(--line);border-radius:30px;font-size:14px;line-height:1.2;font-weight:550;padding:10px 15px;background:var(--surface);transition:background .16s}
 .filters svg {width:18px;height:18px}
 .filters button:hover {border-color:var(--accent);color:var(--deep)}
-.filters button[aria-pressed=true] {color:var(--deep);background:var(--soft);border-color:#eeb896}
-.tools {margin:22px 0 18px;min-height:36px}
+.filters button[aria-pressed=true] {color:var(--deep);background:var(--soft);border-color:#bd794b}
+.tools {margin:18px 0;min-height:36px;gap:8px;flex-wrap:wrap}
 #count {font-size:16px;font-weight:600;letter-spacing:-.015em}
 .actions {gap:20px}
-.sort {position:relative;gap:8px;font-size:14px;font-weight:500;color:#515357}
+.sort {position:relative;gap:8px;font-size:14px;font-weight:500;color:#cccbca}
 .sort select {appearance:none;padding:6px 21px 6px 25px}
 .sort svg {width:17px;position:absolute;pointer-events:none}
 .sort svg:last-child {width:15px;right:0}
@@ -53,13 +55,13 @@ kbd {border:1px solid var(--line);font:500 14px/24px DM,sans-serif;color:var(--m
 .views button {display:grid;place-items:center;width:34px;height:34px;border-radius:8px;color:var(--muted)}
 .views button[aria-pressed=true],.views button:hover {color:var(--deep);background:var(--soft)}
 #collection {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px 24px}
-.card {border-radius:18px;background:#fff;box-shadow:0 0 0 1px #17181a10,0 3px 10px #17181a06;transition:box-shadow .2s}
+.card {border-radius:18px;background:var(--surface);box-shadow:0 0 0 1px #ffffff12,0 4px 14px #0001;transition:box-shadow .2s}
 .card>a {display:block;height:100%;border-radius:inherit}
-.photo {aspect-ratio:1.68;overflow:hidden;border-radius:18px 18px 0 0;background:#ebebeb}
+.photo {aspect-ratio:1.68;overflow:hidden;border-radius:18px 18px 0 0;background:#2d2e31}
 .photo img {display:block;width:100%;height:100%;object-fit:cover;transition:transform .35s}
 .fallback {height:100%;display:grid;place-items:center}
 .fallback img {width:28%;height:50%;object-fit:contain}
-.card:hover {box-shadow:0 0 0 1px #17181a10,0 5px 16px #17181a12}
+.card:hover {box-shadow:0 0 0 1px #f1a36e66,0 5px 18px #0003}
 .card>a:hover img {transform:scale(1.035)}
 .caption {padding:19px 21px 22px}
 .eyebrow {color:var(--deep);font-size:11.5px;line-height:1.35;font-weight:700;letter-spacing:.11em;text-transform:uppercase;overflow-wrap:anywhere}
@@ -74,6 +76,27 @@ h2 {font-size:clamp(22px,1.9vw,27px);letter-spacing:-.033em;line-height:1.2;over
 #empty {text-align:center;padding:56px 10px}
 #empty p {margin:12px auto;color:var(--muted)}
 #empty button,.body a {color:var(--deep);text-decoration:underline;text-underline-offset:4px}
+/* Nachschlagen und Filtern */
+.picker {display:none}
+#schools {display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:18px}
+#schools button {font-size:14px;font-weight:550;padding:4px 0;border-bottom:2px solid transparent;color:var(--muted)}
+#schools button:hover,#schools button[aria-pressed=true] {border-color:var(--accent);color:var(--deep)}
+#collection:not([hidden])+#guide {margin-top:54px}
+#guide h2 {margin-bottom:20px;font-size:32px}
+.chapters {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;align-items:start}
+.chapter {border:1px solid #ffffff12;background:var(--surface);border-radius:16px;padding:20px 24px 8px}
+.chapter h3 {font:540 22px/1.3 var(--serif);letter-spacing:-.025em;color:var(--deep);margin:0 0 14px}
+.chapter details {border-top:1px solid var(--line)}
+.chapter summary {cursor:pointer;list-style:none;padding:13px 0;display:flex;gap:10px;justify-content:space-between;align-items:center;font-weight:550}
+.chapter summary::-webkit-details-marker {display:none}
+.chapter svg {color:var(--muted);width:17px}
+.chapter details[open] svg {transform:rotate(180deg);color:var(--deep)}
+.chapter summary:hover,.chapter a {color:var(--deep)}
+.chapter a {text-decoration:underline;text-underline-offset:3px}
+.chapter p {color:#d1d1d2;margin-bottom:16px;line-height:1.65}
+.chapter:only-child {grid-column:1/-1;max-width:760px}
+.body>p:first-child {color:#dad9d7;font-size:18px}
+select option {background:var(--surface);color:var(--ink)}
 /* Rezeptseite */
 .detailtools {gap:24px;font-size:15px;font-weight:550}
 .detailtools a,.detailtools button {gap:9px}
@@ -117,9 +140,19 @@ h2 {font-size:clamp(22px,1.9vw,27px);letter-spacing:-.033em;line-height:1.2;over
   .brand img {width:36px}
   .search {width:100%;height:48px;padding:0 14px;gap:10px;border-radius:12px}
   kbd {display:none}
-  .filters {flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding:3px 4.94% 20px;margin:0 -4.94%}
-  .filters button {font-size:13px;padding:10px 14px}
-  .filters button:focus-visible {outline-offset:-3px}
+  .filters {display:none}
+  .picker {display:flex;position:relative;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:12px}
+  .picker svg {position:absolute;pointer-events:none;left:15px;width:18px;color:var(--accent)}
+  .picker svg:last-child {left:auto;right:15px}
+  #category {appearance:none;width:100%;padding:12px 44px;font-size:15px;font-weight:550}
+  .chapters {grid-template-columns:1fr;gap:14px}
+  .chapter {padding:17px 18px 5px}
+  .chapter h3 {font-size:20px}
+  .chapter summary,.chapter p {font-size:15px}
+  #schools {gap:6px 16px}
+  #schools button {font-size:13px}
+  .search input {font-size:15px}
+  .actions {margin-left:auto}
   .tools {margin:15px 0}
   #count {font-size:14px}
   .actions {gap:10px}
@@ -154,6 +187,9 @@ h2 {font-size:clamp(22px,1.9vw,27px);letter-spacing:-.033em;line-height:1.2;over
 }
 @media(prefers-reduced-motion:reduce){* {transition:none!important}}
 @media print {
+  :root {color-scheme:light;--surface:white;--paper:white;--ink:black;--line:#ccc;--muted:#444;--deep:#222;--soft:#eee}
+  .body>p:first-child,.chapter p {color:black}
+  .filters,.picker,.tools,#schools {display:none}
   header,.detailtools,.intro .photo,.body input {display:none!important}
   body {background:white;color:black}
   .intro {display:block}

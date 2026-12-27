@@ -2,7 +2,7 @@
   <h1><a class="brand" href="index.html"><img src="logo.svg" alt="">Kochbuch</a></h1>
   <label class="search">
     <svg aria-hidden="true"><use href="#i-search"/></svg>
-    <input type="search" aria-label="Rezepte oder Zutaten suchen" placeholder="Rezepte oder Zutaten suchen …" autocomplete="off">
+    <input type="search" aria-label="Rezepte, Zutaten oder Techniken suchen" placeholder="Rezepte, Zutaten, Techniken …" autocomplete="off">
     <kbd>/</kbd>
   </label>
 </header>
@@ -10,6 +10,17 @@
 <div class="filters" role="group" aria-label="Kategorien">
   <button data-category="" aria-pressed="true"><svg aria-hidden="true"><use href="#i-grid"/></svg>Alle</button>
   $filters
+</div>
+<label class="picker">
+  <svg aria-hidden="true"><use href="#i-grid"/></svg>
+  <select id="category" aria-label="Kategorie"><option value="">Alle Kategorien</option></select>
+  <svg aria-hidden="true"><use href="#i-down"/></svg>
+</label>
+<div id="schools" hidden role="group" aria-label="Grundsaucen nach Kochschule">
+  <button data-school="" aria-pressed="true">Alle Grundsaucen</button>
+  <button data-school="Frankreich" aria-pressed="false">Frankreich</button>
+  <button data-school="Italien" aria-pressed="false">Italien</button>
+  <button data-school="extra" aria-pressed="false">Weitere Klassiker</button>
 </div>
 <div class="tools">
   <strong role="status" id="count"></strong>
@@ -30,6 +41,10 @@
   </div>
 </div>
 <div id="collection">$cards</div>
+<section id="guide" hidden>
+  <h2>Grundtechniken</h2>
+  <div class="chapters">$tutorials</div>
+</section>
 <section id="empty" hidden>
   <h2>Keine Rezepte gefunden</h2>
   <p></p><button>Filter zurücksetzen</button>

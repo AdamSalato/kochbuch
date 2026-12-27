@@ -76,3 +76,23 @@ class KochbuchTest(unittest.TestCase):
         create(self.root, "Zitrone", "Obst")
         build(self.root)
         self.assertLess(self.index().index("Zitrone"), self.index().index("Apfel"))
+
+    def test_tutorials(self):
+        path = self.root / "techniken"
+        path.mkdir()
+        (path / "messer.md").write_text(
+            "# Messer\n\n## Julienne\n\nFeine **Streifen** schneiden.\n\n## Brunoise\n\nWürfeln.\n",
+            encoding="utf-8")
+        self.assertEqual(build(self.root), 0)
+        self.assertIn('data-category="Grundtechniken"', self.index())
+        self.assertEqual(self.index().count("<details>"), 2)
+        self.assertIn("<strong>Streifen</strong>", self.index())
+        self.assertNotIn("Portionen", self.index())
+
+    def test_shared_sauce(self):
+        path = create(self.root, "Béchamel", "Grundsaucen")
+        content = path.read_text(encoding="utf-8")
+        path.write_text(content.replace("tags: []", "schools: [Frankreich, Italien]"), encoding="utf-8")
+        self.assertEqual(build(self.root), 1)
+        self.assertIn('data-schools="Frankreich Italien"', self.index())
+        self.assertEqual(self.index().count('href="r/bechamel.html"'), 1)
