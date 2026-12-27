@@ -1,5 +1,6 @@
 """Markdown einmal beim Build rendern. Die veröffentlichte Seite braucht nur einen Dateiserver."""
 from dataclasses import dataclass
+from hashlib import sha256
 from html import escape, unescape
 from pathlib import Path
 import re
@@ -108,14 +109,9 @@ def metadata(r):
 
 def picture(r, prefix="", lazy=False):
     if not r.image:
-        return f'<div class="fallback"><img src="{prefix}garten.webp" alt=""></div>'
+        return f'<div class="fallback"><img src="{prefix}logo.svg" alt=""></div>'
     loading = ' loading="lazy"' if lazy else ""
     return f'<img src="{prefix}images/{quote(r.image)}" alt=""{loading}>'
-
-
-def heart(r):
-    return (f'<button class="heart" data-id="{r.slug}" aria-pressed="false" '
-            f'aria-label="Favorit für {escape(r.title)} umschalten">{icon("heart")}</button>')
 
 
 def card(r, index):
@@ -131,7 +127,6 @@ def card(r, index):
           <div class="meta">{metadata(r)}</div>
         </div>
       </a>
-      {heart(r)}
     </article>"""
 
 
@@ -178,11 +173,14 @@ def build(root):
     (out / "r").mkdir(parents=True)
     (out / "images").mkdir()
     shutil.copytree(web / "fonts", out / "fonts")
-    for name in ["app.js", "style.css", "garten.webp", "logo.svg"]:
+    for name in ["app.js", "style.css", "logo.svg"]:
         shutil.copyfile(web / name, out / name)
 
+    version = sha256((web / "style.css").read_bytes() + (web / "app.js").read_bytes()).hexdigest()[:10]
+
     def write(path, title, prefix, content):
-        html = base.substitute(title=escape(title), prefix=prefix, content=content, symbols=symbols)
+        html = base.substitute(title=escape(title), prefix=prefix, content=content, symbols=symbols,
+                               version=version)
         (out / path).write_text(html, encoding="utf-8")
 
     write("index.html", "Kochbuch", "", home.substitute(
@@ -192,5 +190,5 @@ def build(root):
             shutil.copyfile(root / "images" / r.image, out / "images" / r.image)
         write(f"r/{r.slug}.html", r.title + " · Kochbuch", "../", detail.substitute(
             name=escape(r.title), category=escape(r.category), photo=picture(r, "../"),
-            heart=heart(r), meta=metadata(r), extras=escape(" · ".join(r.extras)), body=r.body))
+            meta=metadata(r), extras=escape(" · ".join(r.extras)), body=r.body))
     return len(recipes)

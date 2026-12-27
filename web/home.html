@@ -1,14 +1,12 @@
-<section class="hero">
-  <div>
-    <h1><span id="heading">Meine Rezepte</span><em>.</em></h1>
-    <label class="search">
-      <svg aria-hidden="true"><use href="#i-search"/></svg>
-      <input type="search" aria-label="Rezepte oder Zutaten suchen" placeholder="Rezepte oder Zutaten suchen …" autocomplete="off">
-      <kbd>/</kbd>
-    </label>
-  </div>
-  <img src="garten.webp" alt="">
-</section>
+<header class="wrap bar">
+  <h1><a class="brand" href="index.html"><img src="logo.svg" alt="">Kochbuch</a></h1>
+  <label class="search">
+    <svg aria-hidden="true"><use href="#i-search"/></svg>
+    <input type="search" aria-label="Rezepte oder Zutaten suchen" placeholder="Rezepte oder Zutaten suchen …" autocomplete="off">
+    <kbd>/</kbd>
+  </label>
+</header>
+<main class="wrap">
 <div class="filters" role="group" aria-label="Kategorien">
   <button data-category="" aria-pressed="true"><svg aria-hidden="true"><use href="#i-grid"/></svg>Alle</button>
   $filters
@@ -36,3 +34,4 @@
   <h2>Keine Rezepte gefunden</h2>
   <p></p><button>Filter zurücksetzen</button>
 </section>
+</main>

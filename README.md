@@ -2,7 +2,7 @@
 
 [Zum Kochbuch](https://adamsalato.github.io/kochbuch/) · [Rezeptdateien](recipes/) · [Vorlage](Template.md)
 
-Ein Rezept pro Markdown-Datei. Ein Push auf `main` erzeugt die Übersicht, die Kategorien und alle Rezeptseiten neu. Die Suche läuft im Browser und durchsucht Namen, Zutaten, Zubereitung und Schlagwörter. Mit `/` springst du ins Suchfeld. Die Herzen speichern Favoriten nur in diesem Browser.
+Ein Rezept pro Markdown-Datei. Ein Push auf `main` erzeugt die Übersicht, die Kategorien und alle Rezeptseiten neu. Die Suche läuft im Browser und durchsucht Namen, Zutaten, Zubereitung und Schlagwörter. Mit `/` springst du ins Suchfeld.
 
 ## Ein Rezept hinzufügen
 
@@ -56,7 +56,7 @@ tags: [vegetarisch, schnell]
 
 Erforderlich sind `title`, `category` und ein Rezepttext. Namen mit Doppelpunkt oder Raute in Anführungszeichen setzen. Zeit in Minuten und Portionen als positive ganze Zahlen eintragen oder leer lassen. Auch `cuisine`, `cost` und `tags` sind optional. Überschriften, Listen, Tabellen und Links lassen sich in Markdown schreiben. Rohes HTML erscheint als Text.
 
-Für ein eigenes Bild zum Beispiel `images/kuerbissuppe.jpg` ablegen, im Kopf `image: kuerbissuppe.jpg` ergänzen und vor dem Commit zusätzlich `git add images/kuerbissuppe.jpg` ausführen. JPG, PNG, WebP und AVIF sind möglich. Ohne Bild erscheint die Küchenillustration.
+Für ein eigenes Bild zum Beispiel `images/kuerbissuppe.jpg` ablegen, im Kopf `image: kuerbissuppe.jpg` ergänzen und vor dem Commit zusätzlich `git add images/kuerbissuppe.jpg` ausführen. JPG, PNG, WebP und AVIF sind möglich. Ohne Bild erscheint das Kochbuch-Logo.
 
 ## Lokale Vorschau
 
@@ -83,4 +83,4 @@ Einmalig im Repository unter **Settings → Pages → Build and deployment → S
 
 Chili con carne und Linsen Moonknight stammen aus AdamCook. Die Zubereitung der Linsen ist ein ergänzter Vorschlag. Zitronenpasta, Bauernsalat, Pizza und Zimtschnecken sind Beispielrezepte. Zum Entfernen die jeweilige Markdown-Datei und ihr Bild löschen und die Änderungen committen.
 
-Die Illustration und die sechs Rezeptbilder sind KI-generiert. Die Schriften [DM Sans](web/fonts/dm-sans-LICENSE.txt) und [Fraunces](web/fonts/fraunces-LICENSE.txt) liegen mit ihren Lizenzen im Projekt. Die Website lädt keine externen Schriftarten oder Skripte.
+Die sechs Rezeptbilder sind KI-generiert. Die Schriften [DM Sans](web/fonts/dm-sans-LICENSE.txt) und [Fraunces](web/fonts/fraunces-LICENSE.txt) liegen mit ihren Lizenzen im Projekt. Die Website lädt keine externen Schriftarten oder Skripte.
