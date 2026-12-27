@@ -17,10 +17,10 @@ from kochbuch import category_names, slugify
 
 MD = MarkdownIt("commonmark", {"html": False}).enable(["table", "strikethrough"])
 CATEGORIES = {
-    "Vorspeisen": "starter", "Salate": "leaf", "Pasta": "pasta", "Pizza": "pizza",
+    "Vorspeisen": "starter", "Suppen": "soup", "Salate": "leaf", "Pasta": "pasta", "Pizza": "pizza",
     "Fleisch und BBQ": "grill", "Asiatisch": "rice", "Linsen": "bean", "Brot": "loaf", "Backen": "bread",
-    "Cocktails und Drinks": "drink", "Saucen und Fonds": "soup", "Grundsaucen": "sauce",
-    "Grundtechniken": "knife", "Suppen": "soup",
+    "Fingerfood & Party": "party", "Cocktails und Drinks": "drink", "Saucen und Fonds": "pot",
+    "Grundsaucen": "sauce", "Grundtechniken": "knife",
 }
 
 
