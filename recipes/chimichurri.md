@@ -1,7 +1,7 @@
 ---
 title: Chimichurri
 category: Saucen und Fonds
-cuisine: Argentinisch
+countries: [Argentinien, Uruguay]
 time: 30
 servings: 6
 difficulty: einfach

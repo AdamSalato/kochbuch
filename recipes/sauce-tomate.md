@@ -1,8 +1,8 @@
 ---
 title: Sauce tomate
 category: Grundsaucen
+countries: [Frankreich]
 schools: [Frankreich]
-cuisine: Französisch
 time: 80
 servings: 6
 difficulty: einfach

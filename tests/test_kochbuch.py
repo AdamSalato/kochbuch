@@ -109,6 +109,35 @@ class KochbuchTest(unittest.TestCase):
         self.assertIn('Grundsaucen · Fleisch und BBQ', html)
         self.assertIn('data-categories="[&quot;Grundsaucen&quot;, &quot;Fleisch und BBQ&quot;]"', html)
 
+    def test_country_tags_from_terminal(self):
+        subprocess.run([sys.executable, "-S", "kochbuch.py", "neu", "Test", "-k", "Beilagen",
+                        "-l", "Österreich", "--land", "Deutschland", "-l", "Österreich"],
+                       cwd=self.root, check=True, capture_output=True)
+        self.assertEqual(build(self.root), 1)
+        html = self.index()
+        self.assertIn('data-countries="[&quot;Österreich&quot;, &quot;Deutschland&quot;]"', html)
+        self.assertEqual(html.count("<option>Österreich</option>"), 1)
+        self.assertNotIn('data-category="Deutschland"', html)
+        detail = (self.root / "_site/r/test.html").read_text(encoding="utf-8")
+        self.assertIn('href="../index.html?land=%C3%96sterreich"', detail)
+        self.assertIn('href="../index.html?land=Deutschland"', detail)
+
+    def test_country_metadata(self):
+        path = self.root / "recipes/test.md"
+        def write(value):
+            path.write_text(f"---\ntitle: Test\ncategory: Brot\n{value}\n---\nText", encoding="utf-8")
+        for value in ("", "countries: []", "countries:"):
+            write(value)
+            build(self.root)
+            self.assertIn('data-countries="[]"', self.index())
+            self.assertNotIn('class="countries"', (self.root / "_site/r/test.html").read_text())
+        write("countries: Bosnien & Herzegowina")
+        build(self.root)
+        self.assertIn("<option>Bosnien &amp; Herzegowina</option>", self.index())
+        write("countries: [Italien, 4]")
+        with self.assertRaisesRegex(ValueError, "test.md: countries"):
+            build(self.root)
+
     def test_invalid_categories(self):
         path = create(self.root, "Test", "Kategorie")
         for value in ("[]", "[Brot, ' ']", "[Pasta, 3]", "null"):

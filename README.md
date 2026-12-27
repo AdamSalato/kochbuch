@@ -34,6 +34,19 @@ Für eine neue Kategorie genügt der Eintrag im Rezept. Wenn das letzte Rezept e
 
 Verwende `-k` mehrmals, zum Beispiel `./kochbuch.py neu "Yakitori" -k Asiatisch -k "Fleisch und BBQ"`. Direkt in Markdown genügt eine Liste wie `category: [Grundsaucen, Fleisch und BBQ]`. Ein einzelner Name wie `category: Pasta` funktioniert weiterhin. In der Gesamtansicht erscheint jedes Rezept genau einmal.
 
+### Länder als Tags
+
+Im Feld **Alle Länder** lassen sich die Rezepte nach Land filtern. Der Filter funktioniert zusammen mit Kategorien und Suche. Auf der Rezeptseite öffnet ein Klick auf ein Land die zugehörigen Rezepte. Für die vorhandenen Länder funktioniert auch die Suche nach der Küche, etwa `italienisch` oder `koreanisch Reis`.
+
+Trage im Markdown zum Beispiel `countries: [Frankreich, Italien]` ein. Auch `countries: Italien` ist möglich. Neue Ländernamen erscheinen beim nächsten Build automatisch in der Auswahl. Lass das Feld leer oder verwende `countries: []`, wenn das Rezept keinem Land zugeordnet ist. Die Tags beschreiben die kulinarische Zuordnung, auch bei regionalen Varianten und inspirierten Rezepten. Das Feld `schools` für die Einteilung der Grundsaucen bleibt unabhängig davon.
+
+Im Terminal kannst du `-l` oder `--land` mehrfach verwenden.
+
+```bash
+./kochbuch.py neu "Kartoffelgratin" -k Beilagen -l Frankreich -e
+./kochbuch.py neu "Flammkuchen" -k Backen -l Frankreich -l Deutschland -e
+```
+
 ## Beispiel für eine Rezeptdatei
 
 ```markdown

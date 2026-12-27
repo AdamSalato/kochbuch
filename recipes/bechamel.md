@@ -1,9 +1,9 @@
 ---
 title: Béchamel
 category: Grundsaucen
+countries: [Frankreich, Italien]
 alias: Besciamella
 schools: [Frankreich, Italien]
-cuisine: Französisch und italienisch
 time: 20
 servings: 4
 difficulty: einfach

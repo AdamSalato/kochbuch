@@ -1,6 +1,7 @@
 ---
 title: Gochujang-Sauce
 category: [Saucen und Fonds, Asiatisch]
+countries: [Südkorea]
 cuisine: Koreanisch inspiriert
 time: 5
 servings: 4

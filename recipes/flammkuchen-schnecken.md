@@ -1,10 +1,11 @@
 ---
 title: Flammkuchen-Schnecken
 category: "Fingerfood & Party"
+countries: [Frankreich, Deutschland]
 time: 35
 servings: 6
 difficulty: einfach
-tags: [Blätterteig, Speck, Buffet, Silvester]
+tags: [Elsass, Blätterteig, Speck, Buffet, Silvester]
 image: flammkuchen-schnecken.webp
 ---
 

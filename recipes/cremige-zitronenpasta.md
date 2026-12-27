@@ -1,8 +1,8 @@
 ---
 title: Cremige Zitronenpasta
 category: Pasta
+countries: [Italien]
 tags: [schnell, Spaghetti, al limone]
-cuisine: Italienisch
 time: 20
 servings: 2
 difficulty: einfach

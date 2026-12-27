@@ -1,7 +1,7 @@
 ---
 title: Ragù alla bolognese
 category: [Grundsaucen, Fleisch und BBQ]
-cuisine: Italienisch
+countries: [Italien]
 time: 180
 servings: 6
 difficulty: mittel

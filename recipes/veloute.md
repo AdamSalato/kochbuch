@@ -1,9 +1,9 @@
 ---
 title: Velouté
 category: Grundsaucen
+countries: [Frankreich, Italien]
 alias: Vellutata comune
 schools: [Frankreich, Italien]
-cuisine: Französisch und italienisch
 time: 35
 servings: 4
 difficulty: einfach

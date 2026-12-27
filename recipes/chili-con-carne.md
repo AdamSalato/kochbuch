@@ -1,7 +1,8 @@
 ---
 title: Chili con carne
 category: Fleisch und BBQ
-tags: [schnell, günstig]
+countries: [USA, Mexiko]
+tags: [Tex-Mex, schnell, günstig]
 time: 30
 servings: 4
 difficulty: einfach

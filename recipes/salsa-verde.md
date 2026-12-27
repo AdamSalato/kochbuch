@@ -1,7 +1,7 @@
 ---
 title: Salsa verde piemontese
 category: Grundsaucen
-cuisine: Italienisch
+countries: [Italien]
 time: 20
 servings: 4
 difficulty: einfach

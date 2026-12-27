@@ -1,9 +1,9 @@
 ---
 title: Sauce Espagnole
 category: Grundsaucen
+countries: [Frankreich, Italien]
 alias: Salsa spagnola
 schools: [Frankreich, Italien]
-cuisine: Französisch und italienisch
 time: 100
 servings: 6
 difficulty: mittel

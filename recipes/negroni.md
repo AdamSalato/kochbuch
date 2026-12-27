@@ -1,7 +1,7 @@
 ---
 title: Negroni
 category: Cocktails und Drinks
-cuisine: Italienisch
+countries: [Italien]
 time: 5
 servings: 1
 difficulty: einfach

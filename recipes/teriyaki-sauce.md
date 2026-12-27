@@ -1,7 +1,7 @@
 ---
 title: Teriyaki-Sauce
 category: [Saucen und Fonds, Asiatisch]
-cuisine: Japanisch
+countries: [Japan]
 time: 12
 servings: 4
 difficulty: einfach

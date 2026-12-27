@@ -1,7 +1,7 @@
 ---
 title: Pesto alla genovese
 category: Grundsaucen
-cuisine: Italienisch
+countries: [Italien]
 time: 15
 servings: 4
 difficulty: einfach

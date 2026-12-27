@@ -1,7 +1,7 @@
 ---
 title: Pad Thai mit Tofu
 category: Asiatisch
-cuisine: Thailändisch
+countries: [Thailand]
 time: 45
 servings: 2
 difficulty: mittel

@@ -2,7 +2,7 @@
   <h1><a class="brand" href="index.html"><img src="logo.svg" alt="">Kochbuch</a></h1>
   <label class="search">
     <svg aria-hidden="true"><use href="#i-search"/></svg>
-    <input type="search" aria-label="Rezepte, Zutaten oder Techniken suchen" placeholder="Rezepte, Zutaten, Techniken …" autocomplete="off">
+    <input type="search" aria-label="Rezepte, Zutaten, Länder oder Techniken suchen" placeholder="Rezepte, Zutaten, Länder …" autocomplete="off">
     <kbd>/</kbd>
   </label>
 </header>
@@ -24,20 +24,23 @@
 </div>
 <div class="tools">
   <strong role="status" id="count"></strong>
-  <div class="actions">
-    <label class="sort">
-      <svg aria-hidden="true"><use href="#i-sort"/></svg>
-      <select aria-label="Sortierung">
-        <option value="new">Neueste zuerst</option>
-        <option value="az">Name A–Z</option>
-        <option value="time">Kürzeste Zeit</option>
-      </select>
-      <svg aria-hidden="true"><use href="#i-down"/></svg>
-    </label>
-    <div class="views" role="group" aria-label="Ansicht">
-      <button aria-pressed="true" aria-label="Kachelansicht"><svg aria-hidden="true"><use href="#i-grid"/></svg></button>
-      <button aria-pressed="false" aria-label="Listenansicht"><svg aria-hidden="true"><use href="#i-list"/></svg></button>
-    </div>
+  <label class="country sort">
+    <svg aria-hidden="true"><use href="#i-globe"/></svg>
+    <select id="country" aria-label="Land"><option value="">Alle Länder</option>$countries</select>
+    <svg aria-hidden="true"><use href="#i-down"/></svg>
+  </label>
+  <label class="sort ordering">
+    <svg aria-hidden="true"><use href="#i-sort"/></svg>
+    <select aria-label="Sortierung">
+      <option value="new">Neueste zuerst</option>
+      <option value="az">Name A–Z</option>
+      <option value="time">Kürzeste Zeit</option>
+    </select>
+    <svg aria-hidden="true"><use href="#i-down"/></svg>
+  </label>
+  <div class="views" role="group" aria-label="Ansicht">
+    <button aria-pressed="true" aria-label="Kachelansicht"><svg aria-hidden="true"><use href="#i-grid"/></svg></button>
+    <button aria-pressed="false" aria-label="Listenansicht"><svg aria-hidden="true"><use href="#i-list"/></svg></button>
   </div>
 </div>
 <div id="collection">$cards</div>

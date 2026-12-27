@@ -22,7 +22,7 @@ button,select {cursor:pointer}
 svg {width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;flex:none}
 .wrap {width:min(1140px,88%);margin:auto}
 main {padding-bottom:80px}
-.bar,.brand,.search,.filters,.filters button,.tools,.actions,.sort,.views,.meta,.meta span,.detailtools,.detailtools a,.detailtools button {
+.bar,.brand,.search,.filters,.filters button,.tools,.sort,.views,.meta,.meta span,.detailtools,.detailtools a,.detailtools button {
   display:flex;align-items:center
 }
 .bar,.tools {justify-content:space-between}
@@ -44,9 +44,10 @@ kbd {border:1px solid var(--line);font:500 14px/24px DM,sans-serif;color:var(--m
 .filters svg {width:18px;height:18px}
 .filters button:hover {border-color:var(--accent);color:var(--deep)}
 .filters button[aria-pressed=true] {color:var(--deep);background:var(--soft);border-color:#bd794b}
-.tools {margin:18px 0;min-height:36px;gap:8px;flex-wrap:wrap}
-#count {font-size:16px;font-weight:600;letter-spacing:-.015em}
-.actions {gap:20px}
+.tools {margin:18px 0;min-height:36px;gap:20px;flex-wrap:wrap}
+#count {margin-right:auto;font-size:16px;font-weight:600;letter-spacing:-.015em}
+.country:has(option:checked:not([value=""])) {color:var(--deep)}
+.country select {max-width:190px;text-overflow:ellipsis}
 .sort {position:relative;gap:8px;font-size:14px;font-weight:500;color:#cccbca}
 .sort select {appearance:none;padding:6px 21px 6px 25px}
 .sort svg {width:17px;position:absolute;pointer-events:none}
@@ -105,6 +106,9 @@ select option {background:var(--surface);color:var(--ink)}
 .intro .photo {border-radius:20px}
 .intro h1 {margin:14px 0 20px;font-size:clamp(36px,4.3vw,64px);overflow-wrap:anywhere}
 .intro .meta {font-size:15px}
+.countries {display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.countries a {color:var(--deep);border:1px solid #946342;border-radius:20px;background:var(--soft);padding:5px 13px;font-size:14px;font-weight:550;overflow-wrap:anywhere}
+.countries a:hover {border-color:var(--deep)}
 .intro p {color:var(--muted);margin-top:16px}
 .body {max-width:760px;margin:44px auto 0;font-size:17px;line-height:1.7;overflow-wrap:anywhere}
 .body h2 {margin:34px 0 16px;padding-top:26px;border-top:1px solid var(--line);font-size:32px}
@@ -152,11 +156,12 @@ select option {background:var(--surface);color:var(--ink)}
   #schools {gap:6px 16px}
   #schools button {font-size:13px}
   .search input {font-size:15px}
-  .actions {margin-left:auto}
-  .tools {margin:15px 0}
-  #count {font-size:14px}
-  .actions {gap:10px}
-  .views {gap:2px;padding-left:9px}
+  .tools {display:grid;grid-template-columns:1fr auto;margin:12px 0;gap:6px 12px}
+  #count {font-size:14px;grid-column:1;grid-row:2}
+  .views {gap:2px;border:0;justify-self:end;grid-column:2;grid-row:2}
+  .ordering {justify-self:end;grid-column:2;grid-row:1}
+  .country {min-width:0;justify-self:start}
+  .country select {max-width:min(44vw,190px)}
   .sort {font-size:13px}
   .sort select {padding:6px 16px 6px 0}
   .sort svg:first-child {display:none}

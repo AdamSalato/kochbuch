@@ -1,7 +1,7 @@
 ---
 title: Eierbratreis
 category: Asiatisch
-cuisine: Chinesisch
+countries: [China]
 time: 15
 servings: 2
 difficulty: einfach

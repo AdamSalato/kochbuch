@@ -1,7 +1,7 @@
 ---
 title: Margarita
 category: Cocktails und Drinks
-cuisine: Mexikanisch
+countries: [Mexiko]
 time: 5
 servings: 1
 difficulty: einfach

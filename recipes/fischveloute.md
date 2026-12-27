@@ -1,9 +1,9 @@
 ---
 title: Fischvelouté
 category: Grundsaucen
+countries: [Italien, Frankreich]
 alias: Vellutata di pesce
 schools: [Italien]
-cuisine: Italienisch und französisch
 time: 25
 servings: 4
 difficulty: einfach

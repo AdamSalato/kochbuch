@@ -24,16 +24,16 @@ def slugify(title):
     return slug
 
 
-def category_names(value):
+def names_for(value, field):
     names = [value] if isinstance(value, str) else value
     if not isinstance(names, list) or not names or not all(isinstance(n, str) and n.strip() for n in names):
-        raise ValueError("category erwartet einen Namen oder eine Liste von Namen.")
+        raise ValueError(f"{field} erwartet einen Namen oder eine Liste von Namen.")
     return list(dict.fromkeys(n.strip() for n in names))
 
 
-def create(root, title, category):
+def create(root, title, category, countries=None):
     title = title.strip()
-    names = category_names(category)
+    names = names_for(category, "category")
     category = names[0] if len(names) == 1 else names
     if not title:
         raise ValueError("Bitte Titel und Kategorie angeben.")
@@ -41,7 +41,10 @@ def create(root, title, category):
     if path.stem == "template":
         raise ValueError("Template ist für die Vorlage reserviert.")
     template = (root / "Template.md").read_text(encoding="utf-8")
-    for key, value in (("title", title), ("category", category)):
+    fields = {"title": title, "category": category}
+    if countries:
+        fields["countries"] = names_for(countries, "countries")
+    for key, value in fields.items():
         template, count = re.subn(
             rf"^{key}:.*$", lambda _: f"{key}: {json.dumps(value, ensure_ascii=False)}",
             template, count=1, flags=re.MULTILINE)
@@ -59,6 +62,7 @@ def main():
     new = commands.add_parser("neu", help="Eine neue Markdown-Datei aus Template.md erstellen")
     new.add_argument("titel", nargs="?")
     new.add_argument("-k", "--kategorie", action="append", help="Kategorie, mehrfach möglich")
+    new.add_argument("-l", "--land", action="append", help="Land, mehrfach möglich")
     new.add_argument("-e", "--edit", action="store_true", help="Anschließend im Editor öffnen")
     commands.add_parser("build", help="Website nach _site/ schreiben")
     serve = commands.add_parser("vorschau", help="Lokal bauen und anzeigen")
@@ -68,7 +72,7 @@ def main():
         title = args.titel or input("Rezeptname: ")
         category = args.kategorie or ("Sonstiges" if args.titel else
                                       input("Kategorie [Sonstiges]: ") or "Sonstiges")
-        path = create(ROOT, title, category)
+        path = create(ROOT, title, category, args.land)
         print(f"Angelegt: {path.relative_to(ROOT)}")
         if args.edit:
             editor = os.getenv("VISUAL") or os.getenv("EDITOR") or "vi"

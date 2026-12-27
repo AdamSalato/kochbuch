@@ -13,7 +13,7 @@ from urllib.parse import quote
 from markdown_it import MarkdownIt
 import yaml
 
-from kochbuch import category_names, slugify
+from kochbuch import names_for, slugify
 
 MD = MarkdownIt("commonmark", {"html": False}).enable(["table", "strikethrough"])
 CATEGORIES = {
@@ -29,6 +29,7 @@ class Recipe:
     slug: str
     title: str
     categories: list[str]
+    countries: list[str]
     minutes: int | None
     servings: int | None
     difficulty: str
@@ -84,7 +85,9 @@ def read_recipe(path, added):
             raise ValueError(f"{key} muss eine positive ganze Zahl sein.")
         return int(value)
 
-    title, categories = field("title"), category_names(meta.get("category"))
+    title, categories = field("title"), names_for(meta.get("category"), "category")
+    countries = meta.get("countries")
+    countries = [] if countries in (None, [], "") else names_for(countries, "countries")
     if not title or not parts[2].strip():
         raise ValueError("Titel, Kategorie und Rezepttext sind erforderlich.")
     tags = meta.get("tags") or []
@@ -98,7 +101,7 @@ def read_recipe(path, added):
     if image and (Path(image).name != image or Path(image).suffix.lower() not in
                   {".jpg", ".jpeg", ".png", ".webp", ".avif"}):
         raise ValueError("image erwartet einen Bilddateinamen ohne Pfad.")
-    return Recipe(slugify(path.stem), title, categories, number("time"), number("servings"),
+    return Recipe(slugify(path.stem), title, categories, countries, number("time"), number("servings"),
                   field("difficulty"), extras, image, MD.render(parts[2]), added, schools, field("alias"))
 
 
@@ -128,10 +131,19 @@ def caption(r):
     return escape(" · ".join(r.categories) + (" · " + r.alias if r.alias else ""))
 
 
+def country_links(r):
+    if not r.countries:
+        return ""
+    links = "".join(f'<a href="../index.html?land={quote(name, safe="")}">{escape(name)}</a>'
+                    for name in r.countries)
+    return f'<nav class="countries" aria-label="Länder">{links}</nav>'
+
+
 def card(r, index):
     text = unescape(re.sub(r"<[^>]*>", " ", r.body))
-    search = " ".join([r.title, *r.categories, r.difficulty, r.alias, *r.extras, *r.schools, *text.split()])
+    search = " ".join([r.title, *r.categories, *r.countries, r.difficulty, r.alias, *r.extras, *r.schools, *text.split()])
     return f"""<article class="card" data-categories="{escape(json.dumps(r.categories, ensure_ascii=False))}"
+        data-countries="{escape(json.dumps(r.countries, ensure_ascii=False))}"
         data-schools="{' '.join(r.schools)}" data-time="{r.minutes or ''}" data-search="{escape(search)}">
       <a href="r/{r.slug}.html">
         <div class="photo">{picture(r, lazy=index >= 3)}</div>
@@ -224,11 +236,13 @@ def build(root):
 
     write("index.html", "Kochbuch", "", home.substitute(
         filters=filters(recipes, tutorials), tutorials=tutorials,
+        countries="".join(f"<option>{escape(name)}</option>" for name in
+                          sorted({name for r in recipes for name in r.countries}, key=str.casefold)),
         cards="\n".join(card(r, i) for i, r in enumerate(recipes))))
     for r in recipes:
         if r.image:
             shutil.copyfile(root / "images" / r.image, out / "images" / r.image)
         write(f"r/{r.slug}.html", r.title + " · Kochbuch", "../", detail.substitute(
             name=escape(r.title), category=caption(r), photo=picture(r, "../"),
-            meta=metadata(r), extras=escape(" · ".join(r.extras)), body=r.body))
+            meta=metadata(r), countries=country_links(r), extras=escape(" · ".join(r.extras)), body=r.body))
     return len(recipes)

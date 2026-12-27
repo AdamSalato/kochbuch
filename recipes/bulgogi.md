@@ -1,7 +1,7 @@
 ---
 title: Bulgogi
 category: [Asiatisch, Fleisch und BBQ]
-cuisine: Koreanisch
+countries: [Südkorea]
 time: 45
 servings: 2
 difficulty: einfach

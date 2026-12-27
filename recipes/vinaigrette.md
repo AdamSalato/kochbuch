@@ -1,7 +1,7 @@
 ---
 title: Dijon-Vinaigrette
 category: Grundsaucen
-cuisine: Französisch
+countries: [Frankreich]
 time: 5
 servings: 4
 difficulty: einfach

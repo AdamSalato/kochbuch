@@ -1,7 +1,7 @@
 ---
 title: Mayonnaise
 category: Grundsaucen
-cuisine: Französisch
+countries: [Frankreich]
 time: 10
 servings: 6
 difficulty: einfach

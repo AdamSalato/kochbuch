@@ -1,8 +1,8 @@
 ---
 title: Pizza Margherita
 category: Pizza
+countries: [Italien]
 tags: [vegetarisch, Hefeteig]
-cuisine: Italienisch
 time: 150
 servings: 2
 difficulty: mittel

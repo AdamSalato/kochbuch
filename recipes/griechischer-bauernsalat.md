@@ -1,8 +1,8 @@
 ---
 title: Griechischer Bauernsalat
 category: Salate
+countries: [Griechenland]
 tags: [vegetarisch, Sommer, schnell]
-cuisine: Griechisch
 time: 15
 servings: 2
 difficulty: einfach

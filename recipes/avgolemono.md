@@ -1,7 +1,7 @@
 ---
 title: Avgolemono – Griechische Zitronen-Hühnersuppe
 category: Suppen
-cuisine: Griechisch
+countries: [Griechenland]
 time: 50
 servings: 4
 difficulty: einfach

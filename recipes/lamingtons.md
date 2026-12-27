@@ -1,7 +1,7 @@
 ---
 title: Lamingtons
 category: Backen
-cuisine: Australisch
+countries: [Australien]
 time: 65
 servings: 15
 difficulty: einfach

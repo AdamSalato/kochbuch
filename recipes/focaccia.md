@@ -1,7 +1,7 @@
 ---
 title: Rosmarin-Focaccia
 category: Brot
-cuisine: Italienisch
+countries: [Italien]
 time: 210
 servings: 8
 difficulty: mittel

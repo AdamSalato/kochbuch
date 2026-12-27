@@ -1,8 +1,8 @@
 ---
 title: Salsa di pomodoro
 category: Grundsaucen
+countries: [Italien]
 schools: [Italien]
-cuisine: Italienisch
 time: 35
 servings: 4
 difficulty: einfach

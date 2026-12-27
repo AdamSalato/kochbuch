@@ -1,8 +1,8 @@
 ---
 title: Sauce Hollandaise
 category: Grundsaucen
+countries: [Frankreich]
 schools: [Frankreich]
-cuisine: Französisch
 time: 20
 servings: 4
 difficulty: mittel
