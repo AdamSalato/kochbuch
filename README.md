@@ -2,7 +2,7 @@
 
 [Zum Kochbuch](https://adamsalato.github.io/kochbuch/) · [Rezeptdateien](recipes/) · [Vorlage](Template.md)
 
-Ein Rezept pro Markdown-Datei. Ein Push auf `main` erzeugt die Übersicht, die Kategorien und alle Rezeptseiten neu. Die Suche läuft im Browser und durchsucht Namen, Zutaten, Zubereitung und Schlagwörter. Mit `/` springst du ins Suchfeld.
+Ein Rezept pro Markdown-Datei. Ein Push auf `main` erzeugt die Übersicht, die Kategorien und alle Rezeptseiten neu. Die Suche läuft im Browser und durchsucht Namen, Zutaten, Zubereitung, Schlagwörter und Grundtechniken. Mit `/` springst du ins Suchfeld.
 
 ## Ein Rezept hinzufügen
 
@@ -58,6 +58,38 @@ Erforderlich sind `title`, `category` und ein Rezepttext. Namen mit Doppelpunkt 
 
 Für ein eigenes Bild zum Beispiel `images/kuerbissuppe.jpg` ablegen, im Kopf `image: kuerbissuppe.jpg` ergänzen und vor dem Commit zusätzlich `git add images/kuerbissuppe.jpg` ausführen. JPG, PNG, WebP und AVIF sind möglich. Ohne Bild erscheint das Kochbuch-Logo.
 
+## Grundtechniken ergänzen
+
+Die [Grundtechniken](https://adamsalato.github.io/kochbuch/?kategorie=Grundtechniken) erscheinen als einzeln aufklappbare Anleitungen. Sie liegen in [techniken/](techniken/) und haben keine Rezeptfelder. Für eine neue Anleitung eine passende Datei öffnen und eine Überschrift mit zwei Rauten sowie einen kurzen Text hinzufügen. Für ein neues Kapitel eine eigene Markdown-Datei mit diesem Aufbau anlegen.
+
+```markdown
+# Küchengeräte
+
+## Pfeffermühle einstellen
+
+Mahle etwas Pfeffer auf einen hellen Teller. Verstelle den Mahlgrad in kleinen Schritten und vergleiche die Körnung.
+```
+
+Der Dateiname bestimmt die Reihenfolge der Kapitel. Nach dem Push durchsucht die Website Kapitel, Titel und Texte automatisch. Die Anleitungen orientieren sich unter anderem am [Ausbildungsrahmenplan für Köchinnen und Köche](https://www.bibb.de/dienst/berufesuche/de/index_berufesuche.php/regulation/Koch_2022.pdf) und am [Glossar zu Schnittformen](https://www.chefsculinar.de/die-fachbegriffe-der-profikoche-teil-ii-50205.htm). Hinweise zur Küchenhygiene folgen dem [BfR](https://www.bfr.bund.de/fragen-und-antworten/thema/lebensmittelinfektionen-im-privathaushalt-quellen-erkennen-risiken-vermeiden) und den [Empfehlungen der FDA zu Eiern](https://www.fda.gov/food/people-risk-foodborne-illness/dairy-and-eggs-food-safety-moms-be).
+
+## Grundsaucen nach Kochschule
+
+Im Filter [Grundsaucen](https://adamsalato.github.io/kochbuch/?kategorie=Grundsaucen) lassen sich die beiden Einteilungen einzeln auswählen. Die Rezepte sind für die heimische Küche formuliert.
+
+| [Frankreich](https://adamsalato.github.io/kochbuch/?kategorie=Grundsaucen&schule=Frankreich) | [Italien](https://adamsalato.github.io/kochbuch/?kategorie=Grundsaucen&schule=Italien) |
+| --- | --- |
+| Béchamel | Besciamella |
+| Velouté | Vellutata comune |
+| Sauce Espagnole | Salsa spagnola |
+| Sauce tomate | Salsa di pomodoro |
+| Sauce Hollandaise | Vellutata di pesce |
+
+Die ersten drei Zeilen teilen sich jeweils ein Rezept. Die Tomatensaucen haben unterschiedliche Ansätze. Fischvelouté zählt in der französischen Einteilung zur Velouté-Familie und in der gewählten italienischen Einteilung separat. Die letzte Tabellenzeile zeigt zwei unterschiedliche Saucen.
+
+Für Frankreich gilt hier die [Fünferliste der Escoffier School](https://www.escoffier.edu/blog/value-of-culinary-education/french-culinary-education-french-cooking-techniques-chefs-need-to-know/). Italienische Kochschulen unterscheiden sich in der Zählweise. Grundlage ist die Übersicht des [Istituto Italiano della Cucina e Pasticceria, S. 7](https://www.study-university.com/wp-content/uploads/2023/06/LEZIONE-MONOTEMATICA-I-SUGHI-DI-TERRA.pdf#page=7).
+
+Mit `alias: Besciamella` erscheint die italienische Bezeichnung auf der Karte und in der Suche. Das optionale Feld `schools: [Frankreich, Italien]` ordnet ein gemeinsames Rezept beiden Listen zu. Ohne dieses Feld erscheinen weitere Rezepte der Kategorie Grundsaucen unter „Weitere Klassiker“. Regionale Saucen wie Pesto und Ragù stehen dort neben Mayonnaise und Vinaigrette.
+
 ## Lokale Vorschau
 
 Nur für den lokalen Build werden zwei Python-Pakete benötigt. Auf Debian und Ubuntu setzt der erste Befehl das Paket `python3-venv` voraus. Falls beide Pakete bereits installiert sind, reicht der letzte Befehl.
@@ -69,7 +101,7 @@ python3 -m pip install -r requirements.txt
 python3 kochbuch.py vorschau
 ```
 
-[Lokale Vorschau öffnen](http://127.0.0.1:8000/). Nach Änderungen mit Strg+C beenden und neu starten. Für den reinen Build genügt `python3 kochbuch.py build`. Der gesamte Ordner `_site/` wird dabei neu erzeugt. Eigene Inhalte immer in `recipes/` und `images/` pflegen.
+[Lokale Vorschau öffnen](http://127.0.0.1:8000/). Nach Änderungen mit Strg+C beenden und neu starten. Für den reinen Build genügt `python3 kochbuch.py build`. Der gesamte Ordner `_site/` wird dabei neu erzeugt. Eigene Inhalte immer in `recipes/`, `techniken/` und `images/` pflegen.
 
 Tests laufen mit `python3 -m unittest discover -s tests`.
 
@@ -83,4 +115,4 @@ Einmalig im Repository unter **Settings → Pages → Build and deployment → S
 
 Chili con carne und Linsen Moonknight stammen aus AdamCook. Die Zubereitung der Linsen ist ein ergänzter Vorschlag. Zitronenpasta, Bauernsalat, Pizza und Zimtschnecken sind Beispielrezepte. Zum Entfernen die jeweilige Markdown-Datei und ihr Bild löschen und die Änderungen committen.
 
-Die sechs Rezeptbilder sind KI-generiert. Die Schriften [DM Sans](web/fonts/dm-sans-LICENSE.txt) und [Fraunces](web/fonts/fraunces-LICENSE.txt) liegen mit ihren Lizenzen im Projekt. Die Website lädt keine externen Schriftarten oder Skripte.
+Die 22 bisherigen Rezeptbilder sind KI-generiert. Die Schriften [DM Sans](web/fonts/dm-sans-LICENSE.txt) und [Fraunces](web/fonts/fraunces-LICENSE.txt) liegen mit ihren Lizenzen im Projekt. Die Website lädt keine externen Schriftarten oder Skripte.

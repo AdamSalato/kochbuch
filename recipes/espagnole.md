@@ -1,12 +1,13 @@
 ---
 title: Sauce Espagnole
 category: Grundsaucen
+alias: Salsa spagnola
 schools: [Frankreich, Italien]
 cuisine: Französisch und italienisch
 time: 100
 servings: 6
 difficulty: mittel
-tags: [Salsa spagnola, Fondo bruno legato, braune Grundsauce]
+tags: [Fondo bruno legato, braune Grundsauce]
 image: espagnole.webp
 ---
 

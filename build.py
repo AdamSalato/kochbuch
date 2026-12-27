@@ -36,6 +36,7 @@ class Recipe:
     body: str
     added: int | float
     schools: list[str]
+    alias: str
 
 
 def dates(root):
@@ -97,7 +98,7 @@ def read_recipe(path, added):
                   {".jpg", ".jpeg", ".png", ".webp", ".avif"}):
         raise ValueError("image erwartet einen Bilddateinamen ohne Pfad.")
     return Recipe(slugify(path.stem), title, category, number("time"), number("servings"),
-                  field("difficulty"), extras, image, MD.render(parts[2]), added, schools)
+                  field("difficulty"), extras, image, MD.render(parts[2]), added, schools, field("alias"))
 
 
 def icon(name):
@@ -122,15 +123,19 @@ def picture(r, prefix="", lazy=False):
     return f'<img src="{prefix}images/{quote(r.image)}" alt=""{loading}>'
 
 
+def caption(r):
+    return escape(r.category + (" · " + r.alias if r.alias else ""))
+
+
 def card(r, index):
     text = unescape(re.sub(r"<[^>]*>", " ", r.body))
-    search = " ".join([r.title, r.category, r.difficulty, *r.extras, *r.schools, *text.split()])
+    search = " ".join([r.title, r.category, r.difficulty, r.alias, *r.extras, *r.schools, *text.split()])
     return f"""<article class="card" data-category="{escape(r.category)}"
         data-schools="{' '.join(r.schools)}" data-time="{r.minutes or ''}" data-search="{escape(search)}">
       <a href="r/{r.slug}.html">
         <div class="photo">{picture(r, lazy=index >= 3)}</div>
         <div class="caption">
-          <div class="eyebrow">{escape(r.category)}</div>
+          <div class="eyebrow">{caption(r)}</div>
           <h2>{escape(r.title)}</h2>
           <div class="meta">{metadata(r)}</div>
         </div>
@@ -223,6 +228,6 @@ def build(root):
         if r.image:
             shutil.copyfile(root / "images" / r.image, out / "images" / r.image)
         write(f"r/{r.slug}.html", r.title + " · Kochbuch", "../", detail.substitute(
-            name=escape(r.title), category=escape(r.category), photo=picture(r, "../"),
+            name=escape(r.title), category=caption(r), photo=picture(r, "../"),
             meta=metadata(r), extras=escape(" · ".join(r.extras)), body=r.body))
     return len(recipes)

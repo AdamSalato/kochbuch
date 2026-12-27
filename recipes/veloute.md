@@ -1,12 +1,13 @@
 ---
 title: Velouté
 category: Grundsaucen
+alias: Vellutata comune
 schools: [Frankreich, Italien]
 cuisine: Französisch und italienisch
 time: 35
 servings: 4
 difficulty: einfach
-tags: [Vellutata comune, Geflügel, helle Grundsauce]
+tags: [Geflügel, helle Grundsauce]
 image: veloute.webp
 ---
 

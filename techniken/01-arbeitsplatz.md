@@ -14,7 +14,7 @@ Wasche die Hände gründlich mit Seife. Bearbeite Salat und andere verzehrfertig
 
 ## Brett sichern und Messer führen
 
-Lege eine rutschfeste Matte oder ein feuchtes, sauberes Tuch unter das Brett. Halte den Messergriff fest und führe die Klinge mit entspanntem Handgelenk. Runde Gemüse zuerst an einer Seite flach schneiden und auf diese Fläche legen.
+Lege eine rutschfeste Matte oder ein feuchtes, sauberes Tuch unter das Brett. Halte den Messergriff fest und führe die Klinge mit entspanntem Handgelenk. Schneide bei rundem Gemüse zuerst eine Seite flach und lege das Stück auf diese Fläche.
 
 ## Krallengriff
 

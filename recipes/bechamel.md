@@ -1,12 +1,13 @@
 ---
 title: Béchamel
 category: Grundsaucen
+alias: Besciamella
 schools: [Frankreich, Italien]
 cuisine: Französisch und italienisch
 time: 20
 servings: 4
 difficulty: einfach
-tags: [Besciamella, Milch, helle Mehlschwitze]
+tags: [Milch, helle Mehlschwitze]
 image: bechamel.webp
 ---
 

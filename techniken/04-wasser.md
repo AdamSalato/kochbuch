@@ -30,4 +30,4 @@ Spüle Langkornreis, bis das Wasser fast klar bleibt. Mit der auf der Packung an
 
 ## Wasserbad aufbauen
 
-Wähle eine hitzefeste Schüssel, die stabil auf einen Topf passt. Erhitze darin wenig Wasser, sodass der Schüsselboden das Wasser nicht berührt. Rühre den Inhalt gleichmäßig und nimm die Schüssel bei zu viel Hitze kurz herunter. Ideal für Schokolade und warme Eiersaucen.
+Wähle eine hitzefeste Schüssel, die stabil auf einen Topf passt. Erhitze im Topf wenig Wasser, sodass der Schüsselboden das Wasser nicht berührt. Rühre den Inhalt gleichmäßig und nimm die Schüssel bei zu viel Hitze kurz herunter. Ideal für Schokolade und warme Eiersaucen.
