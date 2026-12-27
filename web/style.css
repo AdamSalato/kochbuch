@@ -2,12 +2,12 @@
 @font-face{font-family:Fraunces;src:url(fonts/fraunces.woff2) format("woff2");font-weight:100 900;font-display:swap}
 :root {
   --ink:#242526;
-  --muted:#636569;
-  --line:#dedfe1;
+  --muted:#595b5e;
+  --line:#c4c4c4;
   --accent:#d77942;
-  --deep:#a34c1e;
+  --deep:#934317;
   --soft:#fbe5d6;
-  --paper:#f4f4f4;
+  --paper:#dcdcdc;
   --serif:Fraunces,Georgia,serif;
 }
 * {box-sizing:border-box}
