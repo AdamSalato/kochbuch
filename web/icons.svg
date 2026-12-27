@@ -23,5 +23,6 @@
   <symbol viewBox="0 0 24 24" id="i-drink"><path d="M2 4h20L12 14ZM6 8h12m-6 6v7m-5 0h10M15 8l5-6"/></symbol>
   <symbol viewBox="0 0 24 24" id="i-sauce"><path d="M2 8q5 3 15 1v3q0 6-7 6t-8-10Zm15 2c6-4 7 6-1 5M6 21h9M8 6q-2-2 0-4m4 4q-2-2 0-4"/></symbol>
   <symbol viewBox="0 0 24 24" id="i-knife"><path d="M3 21 15 9l-3-3L2 16q-1 2 1 5Zm9-15 4-4a2 2 0 0 1 3 3l-4 4M10 21h12"/></symbol>
+  <symbol viewBox="0 0 24 24" id="i-rice"><path d="M2 12h20q-1 7-8 8h-4q-7-1-8-8Zm7 9h6M4 12a3 3 0 0 1 3-4 4 4 0 0 1 7-1 4 4 0 0 1 6 5M14 9l8-5m-10 5 6-7"/></symbol>
  </defs>
 </svg>

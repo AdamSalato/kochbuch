@@ -2,6 +2,7 @@
 from dataclasses import dataclass
 from hashlib import sha256
 from html import escape, unescape
+import json
 from pathlib import Path
 import re
 import shutil
@@ -12,12 +13,12 @@ from urllib.parse import quote
 from markdown_it import MarkdownIt
 import yaml
 
-from kochbuch import slugify
+from kochbuch import category_names, slugify
 
 MD = MarkdownIt("commonmark", {"html": False}).enable(["table", "strikethrough"])
 CATEGORIES = {
     "Vorspeisen": "starter", "Salate": "leaf", "Pasta": "pasta", "Pizza": "pizza",
-    "Fleisch und BBQ": "grill", "Linsen": "bean", "Brot": "loaf", "Backen": "bread",
+    "Fleisch und BBQ": "grill", "Asiatisch": "rice", "Linsen": "bean", "Brot": "loaf", "Backen": "bread",
     "Cocktails und Drinks": "drink", "Saucen und Fonds": "soup", "Grundsaucen": "sauce",
     "Grundtechniken": "knife", "Suppen": "soup",
 }
@@ -27,7 +28,7 @@ CATEGORIES = {
 class Recipe:
     slug: str
     title: str
-    category: str
+    categories: list[str]
     minutes: int | None
     servings: int | None
     difficulty: str
@@ -83,8 +84,8 @@ def read_recipe(path, added):
             raise ValueError(f"{key} muss eine positive ganze Zahl sein.")
         return int(value)
 
-    title, category = field("title"), field("category")
-    if not title or not category or not parts[2].strip():
+    title, categories = field("title"), category_names(meta.get("category"))
+    if not title or not parts[2].strip():
         raise ValueError("Titel, Kategorie und Rezepttext sind erforderlich.")
     tags = meta.get("tags") or []
     if not isinstance(tags, list) or not all(isinstance(t, str) for t in tags):
@@ -97,7 +98,7 @@ def read_recipe(path, added):
     if image and (Path(image).name != image or Path(image).suffix.lower() not in
                   {".jpg", ".jpeg", ".png", ".webp", ".avif"}):
         raise ValueError("image erwartet einen Bilddateinamen ohne Pfad.")
-    return Recipe(slugify(path.stem), title, category, number("time"), number("servings"),
+    return Recipe(slugify(path.stem), title, categories, number("time"), number("servings"),
                   field("difficulty"), extras, image, MD.render(parts[2]), added, schools, field("alias"))
 
 
@@ -124,13 +125,13 @@ def picture(r, prefix="", lazy=False):
 
 
 def caption(r):
-    return escape(r.category + (" · " + r.alias if r.alias else ""))
+    return escape(" · ".join(r.categories) + (" · " + r.alias if r.alias else ""))
 
 
 def card(r, index):
     text = unescape(re.sub(r"<[^>]*>", " ", r.body))
-    search = " ".join([r.title, r.category, r.difficulty, r.alias, *r.extras, *r.schools, *text.split()])
-    return f"""<article class="card" data-category="{escape(r.category)}"
+    search = " ".join([r.title, *r.categories, r.difficulty, r.alias, *r.extras, *r.schools, *text.split()])
+    return f"""<article class="card" data-categories="{escape(json.dumps(r.categories, ensure_ascii=False))}"
         data-schools="{' '.join(r.schools)}" data-time="{r.minutes or ''}" data-search="{escape(search)}">
       <a href="r/{r.slug}.html">
         <div class="photo">{picture(r, lazy=index >= 3)}</div>
@@ -144,7 +145,7 @@ def card(r, index):
 
 
 def filters(recipes, tutorials):
-    names = {r.category for r in recipes}
+    names = {name for r in recipes for name in r.categories}
     if tutorials:
         names.add("Grundtechniken")
     names = sorted(names, key=lambda n: (list(CATEGORIES).index(n) if n in CATEGORIES else 99, n.casefold()))

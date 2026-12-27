@@ -96,3 +96,22 @@ class KochbuchTest(unittest.TestCase):
         self.assertEqual(build(self.root), 1)
         self.assertIn('data-schools="Frankreich Italien"', self.index())
         self.assertEqual(self.index().count('href="r/bechamel.html"'), 1)
+
+    def test_multiple_categories(self):
+        cmd = [sys.executable, "-S", "kochbuch.py", "neu", "Ragù",
+               "-k", "Grundsaucen", "-k", "Fleisch und BBQ", "-k", "Grundsaucen"]
+        subprocess.run(cmd, cwd=self.root, check=True, capture_output=True)
+        self.assertEqual(build(self.root), 1)
+        html = self.index()
+        self.assertEqual(html.count('href="r/ragu.html"'), 1)
+        self.assertEqual(html.count('button data-category="Fleisch und BBQ"'), 1)
+        self.assertEqual(html.count('button data-category="Grundsaucen"'), 1)
+        self.assertIn('Grundsaucen · Fleisch und BBQ', html)
+        self.assertIn('data-categories="[&quot;Grundsaucen&quot;, &quot;Fleisch und BBQ&quot;]"', html)
+
+    def test_invalid_categories(self):
+        path = create(self.root, "Test", "Kategorie")
+        for value in ("[]", "[Brot, ' ']", "[Pasta, 3]", "null"):
+            path.write_text(f"---\ntitle: Test\ncategory: {value}\n---\nText", encoding="utf-8")
+            with self.assertRaisesRegex(ValueError, "test.md: category"):
+                build(self.root)

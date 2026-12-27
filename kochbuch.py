@@ -24,9 +24,18 @@ def slugify(title):
     return slug
 
 
+def category_names(value):
+    names = [value] if isinstance(value, str) else value
+    if not isinstance(names, list) or not names or not all(isinstance(n, str) and n.strip() for n in names):
+        raise ValueError("category erwartet einen Namen oder eine Liste von Namen.")
+    return list(dict.fromkeys(n.strip() for n in names))
+
+
 def create(root, title, category):
-    title, category = title.strip(), category.strip()
-    if not title or not category:
+    title = title.strip()
+    names = category_names(category)
+    category = names[0] if len(names) == 1 else names
+    if not title:
         raise ValueError("Bitte Titel und Kategorie angeben.")
     path = root / "recipes" / (slugify(title) + ".md")
     if path.stem == "template":
@@ -49,7 +58,7 @@ def main():
     commands = parser.add_subparsers(dest="command", required=True)
     new = commands.add_parser("neu", help="Eine neue Markdown-Datei aus Template.md erstellen")
     new.add_argument("titel", nargs="?")
-    new.add_argument("-k", "--kategorie")
+    new.add_argument("-k", "--kategorie", action="append", help="Kategorie, mehrfach möglich")
     new.add_argument("-e", "--edit", action="store_true", help="Anschließend im Editor öffnen")
     commands.add_parser("build", help="Website nach _site/ schreiben")
     serve = commands.add_parser("vorschau", help="Lokal bauen und anzeigen")

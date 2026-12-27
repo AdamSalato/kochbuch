@@ -30,6 +30,10 @@ git push
 
 Für eine neue Kategorie genügt der Eintrag im Rezept. Wenn das letzte Rezept einer Kategorie verschwindet, verschwindet auch ihr Filter. Die Sortierung „Neueste zuerst“ nutzt den ersten Git-Commit der Datei. Bei gleichem Zeitpunkt entscheidet der Titel.
 
+### Mehrere Kategorien für ein Rezept
+
+Verwende `-k` mehrmals, zum Beispiel `./kochbuch.py neu "Yakitori" -k Asiatisch -k "Fleisch und BBQ"`. Direkt in Markdown genügt eine Liste wie `category: [Grundsaucen, Fleisch und BBQ]`. Ein einzelner Name wie `category: Pasta` funktioniert weiterhin. In der Gesamtansicht erscheint jedes Rezept genau einmal.
+
 ## Beispiel für eine Rezeptdatei
 
 ```markdown
@@ -115,4 +119,4 @@ Einmalig im Repository unter **Settings → Pages → Build and deployment → S
 
 Chili con carne und Linsen Moonknight stammen aus AdamCook. Die Zubereitung der Linsen ist ein ergänzter Vorschlag. Zitronenpasta, Bauernsalat, Pizza und Zimtschnecken sind Beispielrezepte. Zum Entfernen die jeweilige Markdown-Datei und ihr Bild löschen und die Änderungen committen.
 
-Die 22 bisherigen Rezeptbilder sind KI-generiert. Die Schriften [DM Sans](web/fonts/dm-sans-LICENSE.txt) und [Fraunces](web/fonts/fraunces-LICENSE.txt) liegen mit ihren Lizenzen im Projekt. Die Website lädt keine externen Schriftarten oder Skripte.
+Die bisherigen Rezeptbilder sind KI-generiert. Die Schriften [DM Sans](web/fonts/dm-sans-LICENSE.txt) und [Fraunces](web/fonts/fraunces-LICENSE.txt) liegen mit ihren Lizenzen im Projekt. Die Website lädt keine externen Schriftarten oder Skripte.

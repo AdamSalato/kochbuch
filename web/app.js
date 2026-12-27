@@ -20,6 +20,7 @@ const views = all(".views button");
 function normalizeText(text) {
   return text.toLowerCase().replaceAll("ß", "ss").normalize("NFD").replace(/\p{M}/gu, "");
 }
+const categories = cards.map(c => JSON.parse(c.dataset.categories));
 const terms = cards.map(c => normalizeText(c.dataset.search));
 let category = params.get("kategorie") || "";
 let school = params.get("schule") || "";
@@ -67,7 +68,7 @@ function update() {
   cards.forEach((card, i) => {
     const groups = card.dataset.schools;
     const matchesSchool = !school || (school === "extra" ? !groups : groups.split(" ").includes(school));
-    card.hidden = !matchesSchool || (category && category !== card.dataset.category)
+    card.hidden = !matchesSchool || (category && !categories[i].includes(category))
       || !words.every(word => terms[i].includes(word));
     const link = card.querySelector("a");
     link.search = suffix;
